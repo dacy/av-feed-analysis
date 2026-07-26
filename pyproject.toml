@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avfeed"
+version = "0.1.0"
+description = "Gesture detection and description for performance analysis (POC)"
+requires-python = ">=3.10"
+dependencies = [
+    "mediapipe>=0.10.14",
+    "opencv-python-headless>=4.9",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+vlm = ["anthropic>=0.40"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+avfeed = "avfeed.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["avfeed*"]
+
+[tool.setuptools.package-data]
+avfeed = ["webui/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

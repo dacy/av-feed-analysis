@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Downloaded MediaPipe model bundles (fetched by scripts/setup.sh)
+models/*.task
+
+# Analysis outputs and media used for local testing
+out/
+*.mp4
+*.mov
+*.avi
+*.mkv
+!tests/data/*.mp4
